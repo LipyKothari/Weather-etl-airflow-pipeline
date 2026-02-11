@@ -1,93 +1,167 @@
-Weather ETL Pipeline using Apache Airflow, PostgreSQL, and Streamlit
+Weather Data ETL Pipeline using Apache Airflow, PostgreSQL, and Streamlit
 
-This project is an end-to-end ETL pipeline that collects weather data from an API, processes it, stores it in a PostgreSQL database, and displays it using a Streamlit dashboard. The pipeline is orchestrated using Apache Airflow and runs inside Docker containers.
+This project implements a complete data pipeline that collects weather data from an external API, processes it, stores it in a PostgreSQL database, and visualizes it through a dashboard. The pipeline is orchestrated using Apache Airflow and runs in a fully containerized Docker environment.
 
-The purpose of this project was to understand how real data pipelines are built and managed using industry tools such as Airflow, Docker, PostgreSQL, and Streamlit.
+This project was built to demonstrate practical data engineering concepts including ETL design, workflow orchestration, database integration, and real-time visualization.
 
-Overview
 
-The pipeline consists of three main steps:
+1. Architecture overview
 
-Extract  
-Weather data is fetched from an external weather API.
+The pipeline follows a standard ETL workflow:
 
-Transform  
-The data is cleaned and structured into a consistent format.
+1. Extract  
+   Weather data is fetched programmatically from a public weather API using Python.
 
-Load  
-The processed data is stored in a PostgreSQL database.
+2. Transform  
+   The raw API response is parsed, cleaned, and converted into structured format using Pandas.
 
-The stored data is then visualized using a Streamlit dashboard, which shows the weather records and trends over time.
+3. Load  
+   The processed data is inserted into a PostgreSQL database table designed for time-series storage.
 
-Tools and technologies used
+4. Orchestration  
+   Apache Airflow schedules and manages the pipeline execution using DAGs.
 
-Python  
-Apache Airflow  
-PostgreSQL  
-Streamlit  
-Docker  
-Pandas  
-psycopg2  
+5. Visualization  
+   A Streamlit dashboard connects to PostgreSQL and displays live weather data and trends.
 
-Project structure
+
+2. Tech stack and tools
+
+This project uses industry-relevant tools commonly used in production data pipelines:
+
+1. Apache Airflow  
+   Workflow orchestration, scheduling, and monitoring.
+
+2. PostgreSQL  
+   Relational database for storing structured weather data.
+
+3. Python  
+   ETL logic, API integration, and database operations.
+
+4. Streamlit  
+   Interactive dashboard for data visualization.
+
+5. Docker  
+   Containerized environment for Airflow, PostgreSQL, and Redis.
+
+6. Pandas  
+   Data transformation and processing.
+
+7. psycopg2  
+   PostgreSQL database connectivity.
+
+
+3. Pipeline workflow in detail
+
+The Airflow DAG performs the following tasks:
+
+1. extract_task  
+   Fetches weather data from the API.
+
+2. transform_task  
+   Extracts and formats key fields including:
+   - temperature  
+   - humidity  
+   - wind_speed  
+   - timestamp  
+
+3. load_task  
+   Inserts the processed data into the PostgreSQL table weather_data.
+
+
+4. Database schema
+
+Table name: weather_data
+
+Columns:
+
+- id — primary key  
+- city — city name  
+- temperature — temperature in Celsius  
+- humidity — humidity percentage  
+- wind_speed — wind speed  
+- timestamp — time of data collection  
+
+
+5. Dashboard functionality
+
+The Streamlit dashboard provides:
+
+1. Tabular view of stored weather data  
+2. Temperature trend visualization  
+3. Humidity trend visualization  
+4. Wind speed trend visualization  
+5. Live connection to PostgreSQL database  
+
+
+6. Project structure
 
 airflow-etl-project/
 
-dags/  
-    weather_etl_pipeline.py  
+- dags/
+  - weather_etl_pipeline.py
 
-dashboard.py  
-docker-compose.yaml  
-requirements.txt  
-.env  
+- dashboard.py
 
-How to run the project
+- docker-compose.yaml
 
-Start Docker containers
+- requirements.txt
+
+- .env
+
+
+7. How to run locally
+
+Step 1 — Start Airflow and PostgreSQL
 
 docker compose up -d
 
-This starts Airflow, PostgreSQL, and Redis.
-
-Airflow interface will be available at  
+Airflow UI will be available at:
 http://localhost:8080
 
-Run the dashboard
 
-Activate the virtual environment:
+Step 2 — Run Streamlit dashboard
+
+Activate virtual environment:
 
 source .venv/bin/activate
 
-Run Streamlit:
+Run dashboard:
 
 streamlit run dashboard.py
 
-The dashboard will open at  
+Dashboard will be available at:
 http://localhost:8501
 
-What the dashboard shows
 
-Weather data stored in the database  
-Temperature trend  
-Humidity trend  
-Wind speed trend  
+8. Key skills demonstrated
 
-What this project demonstrates
+This project demonstrates:
 
-Building an ETL pipeline from scratch  
-Using Airflow for workflow orchestration  
-Connecting Python to PostgreSQL  
-Containerizing services using Docker  
-Creating a simple data dashboard  
+1. ETL pipeline development  
+2. Apache Airflow DAG creation and scheduling  
+3. PostgreSQL database integration  
+4. API data ingestion  
+5. Docker containerization  
+6. Dashboard development with Streamlit  
+7. End-to-end data pipeline architecture  
 
-Future improvements
 
-Support for multiple cities  
-More frequent data collection  
-Deployment on a cloud platform such as AWS  
-Improved dashboard visualizations  
+9. Future improvements
+
+Planned enhancements include:
+
+1. Multi-city weather tracking  
+2. Cloud deployment (AWS or GCP)  
+3. Data quality validation  
+4. Advanced dashboard analytics  
+5. Automated production scheduling  
+
 
 Author
 
 Lipy Kothari  
+Engineering Student focused on Data Analytics, AI/ML, and Data Engineering  
+
+GitHub:
 https://github.com/LipyKothari
