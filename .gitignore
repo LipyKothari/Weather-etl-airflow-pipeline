@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Virtual environment
+.venv/
+venv/
+
+# Airflow logs
+logs/
+
+# OS files
+.DS_Store
+
+# Environment variables
+.env
+
+# Docker volumes
+postgres-db-volume/
+
+# Streamlit cache
+.streamlit/
+
+# IDE
+.vscode/
